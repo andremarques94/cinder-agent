@@ -1,5 +1,5 @@
 import type { Context } from "hono";
-import { deleteCookie, setCookie } from "hono/cookie";
+import { deleteCookie, getCookie, setCookie } from "hono/cookie";
 
 import { ErrorCode, GatewayError } from "@/lib/errors";
 
@@ -31,7 +31,8 @@ export function rememberOauthState(c: Context, { state, verifier }: OauthState):
 }
 
 export function takeOauthVerifier(c: Context, state: string | undefined): string {
-  const stored = deleteCookie(c, COOKIE, { prefix: "host" });
+  const stored = getCookie(c, COOKIE, "host");
+  deleteCookie(c, COOKIE, { prefix: "host" });
   const [expected, verifier] = stored?.split(".") ?? [];
   if (!state || !expected || !verifier || state !== expected) {
     throw new GatewayError(ErrorCode.GithubStateMismatch);
