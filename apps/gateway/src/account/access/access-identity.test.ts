@@ -1,10 +1,9 @@
 import { sign } from "hono/jwt";
-import type { HonoJsonWebKey } from "hono/utils/jwt/jws";
 import { describe, expect, test } from "vite-plus/test";
 
 import { ErrorCode } from "@/lib/errors";
 
-import { accessEmail, type AccessSettings } from "./access-identity.ts";
+import { accessEmail, type AccessSettings, type HonoJsonWebKey } from "./access-identity.ts";
 
 const TEAM = "https://team.cloudflareaccess.com";
 const settings: AccessSettings = { audience: "aud", teamDomain: TEAM };

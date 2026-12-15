@@ -1,8 +1,9 @@
 import { verifyWithJwks } from "hono/jwt";
-import type { HonoJsonWebKey } from "hono/utils/jwt/jws";
 import * as v from "valibot";
 
 import { ErrorCode, GatewayError } from "@/lib/errors";
+
+export type HonoJsonWebKey = JsonWebKey & { kid?: string };
 
 const AccessContextSchema = v.object({ aud: v.string(), getIdentity: v.function() });
 
@@ -79,10 +80,11 @@ async function verifiedPayload(
   keys: HonoJsonWebKey[] | undefined,
 ): Promise<unknown> {
   try {
+    const jwksUri = `${teamDomain}${ACCESS_CERTS_PATH}`;
     return await verifyWithJwks(
       assertion,
       {
-        ...(keys ? { keys } : { jwks_uri: `${teamDomain}${ACCESS_CERTS_PATH}` }),
+        ...(keys ? { keys } : { jwks_uri: jwksUri, jwksUri }),
         allowedAlgorithms: ["RS256"],
         verification: { iss: teamDomain, aud: audience },
       },
