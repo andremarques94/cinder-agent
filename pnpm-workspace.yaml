@@ -8,7 +8,7 @@ catalog:
   "@commitlint/cli": 21.3.0
   "@commitlint/config-conventional": 21.3.0
   "@opencode/client": 2.2.7
-  hono: 4.13.23
+  hono: 5.0.0
   valibot: 1.5.0
   typescript: ^7.0.2
   # fallow-ignore-next-line unused-catalog-entry -- used by overrides below
